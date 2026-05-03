@@ -7,7 +7,7 @@ Index file for the admin section of the web demo
         <title>Administration</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="../css/web.css">
+        <link rel="stylesheet" href="../css/web.css">  <!-- links your css file -->
     </head>
     <body>
         <h2>Site Administration</h2>
@@ -15,7 +15,10 @@ Index file for the admin section of the web demo
             <b>Please log in to continue.</b>
         </p>
         <div>
+            
+            <!-- FORM STARTS HERE -->
             <form action="login.php" method="post">
+                <!-- INPUT BOX AND ASSIGNS THE VAR NAME -->
                 <p>
                     <input type = "text" 
                            name = "user_name" 
@@ -26,11 +29,14 @@ Index file for the admin section of the web demo
                            name = "user_pwd" 
                            placeholder = "Password">
                 </p>
+                <!-- BUTTON -->
                 <p>
                     <input type = "submit" 
                            value = "Log In">
                 </p>
             </form>
+            <!-- FORM ENDS HERE -->
+
         </div>
     </body>
 </html>

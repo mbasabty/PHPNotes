@@ -7,7 +7,7 @@ Form for adding a new product to the remedies database
         <title>Add New Product</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="../css/web.css">
+        <link rel="stylesheet" href="../css/web.css"> <!-- links your css file -->
     </head>
     <body>
         <h2>Add New Product</h2>

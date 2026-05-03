@@ -3,16 +3,16 @@
     <head>
         <meta charset="UTF-8">
         <title>Login</title>
-        <link rel="stylesheet" href="../css/web.css">
+        <link rel="stylesheet" href="../css/web.css"> <!-- links your css file -->
     </head>
     <body>
         <h2>Login and Menu</h2>
         <?php
-        include_once '../incl/dbconn.php';
+        include_once '../incl/dbconn.php'; // connnecting your database
         
-        foreach ($_POST as $key => $value) {
+        foreach ($_POST as $key => $value) { // helps debugging 
             echo "$key -> $value<br>";
-        }
+        } 
         
         $sql = "SELECT * 
                 FROM user 
@@ -20,9 +20,9 @@
        
         $result = $conn->query($sql);
        
-        if($result) {
-            if($result->num_rows == 1) {
-                $row = $result->fetch_assoc();
+        if($result) {                                   //if result is true
+            if($result->num_rows == 1) {                    // if result at the field name "num_row" =  1
+                $row = $result->fetch_assoc();                  // then row is assigned to retrieve a single row
     
                 setcookie("level",$row["user_level_id"]);
                 setcookie("logged", 1);
