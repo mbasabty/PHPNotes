@@ -1,42 +1,57 @@
 <!DOCTYPE html>
-<!--
-Inserts a new product onto the database
--->
 <html>
     <head>
         <meta charset="UTF-8">
         <title>Product Insertion</title>
         <link rel="stylesheet" href="../css/web.css">
     </head>
+
     <body>
+
         <h2>Product Insertion</h2>
+
         <?php
-        include_once '../incl/dbconn.php';
-        
-        $sql1 = "INSERT INTO product (";
-        $sql2 = ") VALUES (";
-        foreach ($_POST as $key => $value) {
-            $sql1 .= $key .",";
-            if($key == "product_name") {
-                $sql2 .= "'$value'" . ",";
-            } else {
-                $sql2 .= $value . ",";
+
+            // Connect to database
+            include_once '../incl/dbconn.php';
+
+            // Get and validate input
+            $product_name  = trim($_POST['product_name']);
+            $product_price = (float) $_POST['product_price'];
+
+            // Basic validation
+            if(empty($product_name) || $product_price <= 0) {
+                echo "<p><b>Error:</b> Invalid product data.</p>";
+                exit;
             }
-        }
-        $query = substr($sql1, 0, strlen($sql1) - 1) .
-                substr($sql2, 0, strlen($sql2) - 1) . ")";
-        echo $query;
-        $result = $conn->query($query);
-        if($result) {
-            echo "<p>Product $_POST[product_name] was successfully inserted.</p>" .
-                    "<p><a href='../index.php' target='blank'>View products</a></p>";
-        } else {
-            echo "<p><b>ERROR! </b>Product $_POST[product_name] could not be inserted.<br>" .
-            $conn->error . "</p>";
-        }
-        ?>
+
+            // Prepare SQL (SAFE)
+            $stmt = $conn->prepare(
+                "INSERT INTO product (product_name, product_price) VALUES (?, ?)"
+            );
+
+            // Bind parameters (s = string, d = double)
+            $stmt->bind_param("sd", $product_name, $product_price);
+
+            // Execute query
+            if($stmt->execute()) {
+
+                echo "<p>Product <b>" . htmlspecialchars($product_name) . "</b> was successfully inserted.</p>";
+                echo "<p><a href='../index.php' target='_blank'>View products</a></p>";
+
+            } else {
+
+                echo "<p><b>ERROR!</b> Product could not be inserted.<br>" . $stmt->error . "</p>";
+            }
+
+            // Close statement
+            $stmt->close();
+
+            ?>
+
         <p>
             <a href="addProd.php">Add another product</a>
         </p>
+
     </body>
 </html>

@@ -1,36 +1,49 @@
 <!DOCTYPE html>
-<!--
-Index file for the admin section of the web demo
--->
+<!-- Declares HTML5 document -->
+
 <html>
     <head>
+        <!-- Page title (shown in browser tab) -->
         <title>Administration</title>
+        <!-- Character encoding -->
         <meta charset="UTF-8">
+        <!-- Makes page responsive on mobile -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Link to external CSS file -->
         <link rel="stylesheet" href="../css/web.css">
     </head>
+
     <body>
+
+        <!-- Main heading -->
         <h2>Site Administration</h2>
+        <!-- Instruction text -->
         <p>
             <b>Please log in to continue.</b>
         </p>
         <div>
+            <!-- FORM: sends login data to login.php using POST -->
             <form action="login.php" method="post">
+                <!-- Username input -->
                 <p>
-                    <input type = "text" 
-                           name = "user_name" 
-                           placeholder = "User name">
+                    <input type="text" 
+                        name="user_name"   <!-- This becomes $_POST['user_name'] -->
+                        placeholder="User name"
+                        required>          <!-- Prevents empty submission -->
                 </p>
+                <!-- Password input -->
                 <p>
-                    <input type = "password" 
-                           name = "user_pwd" 
-                           placeholder = "Password">
+                    <input type="password" 
+                        name="user_pwd"    <!-- This becomes $_POST['user_pwd'] -->
+                        placeholder="Password"
+                        required>
                 </p>
+                <!-- Submit button -->
                 <p>
-                    <input type = "submit" 
-                           value = "Log In">
+                    <input type="submit" value="Log In">
                 </p>
             </form>
+            <!-- FORM ENDS HERE -->
         </div>
     </body>
 </html>
